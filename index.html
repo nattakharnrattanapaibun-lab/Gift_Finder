@@ -72,16 +72,6 @@ footer{text-align:center;color:#a18f97;font-size:10px;padding:20px}
 const SUPABASE_URL="https://zvpprdzjaseczwqugwko.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_RjcwSxAZKbYJa20r0zHwxw_2hC7pYAS";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const starter=[
-{id:'s1',name:'แก้วเก็บอุณหภูมิมินิมอล',price:390,cat:'ของใช้',tags:'มินิมอล, กาแฟ, ใช้งาน, ทำงาน',desc:'ของใช้ประจำวัน เลือกสีให้เข้ากับผู้รับ',image:'',url:''},
-{id:'s2',name:'กระเป๋าผ้าแคนวาส',price:290,cat:'แฟชั่น',tags:'แฟชั่น, มินิมอล, เดินทาง, ใช้งาน',desc:'เหมาะกับคนที่ชอบของใช้เรียบง่าย',image:'',url:''},
-{id:'s3',name:'โคมไฟอ่านหนังสือ',price:790,cat:'ของตกแต่ง',tags:'อ่านหนังสือ, แต่งห้อง, ทำงาน, มินิมอล',desc:'เพิ่มบรรยากาศให้มุมอ่านหนังสือ',image:'',url:''},
-{id:'s4',name:'ชุดของเล่นแมว',price:450,cat:'อื่น ๆ',tags:'แมว, สัตว์เลี้ยง, ของเล่น',desc:'ไอเดียสำหรับคนรักแมว',image:'',url:''},
-{id:'s5',name:'สมุดแพลนเนอร์',price:320,cat:'หนังสือ',tags:'วางแผน, เขียน, เรียน, ทำงาน',desc:'เหมาะกับคนที่ชอบจดบันทึกและวางแผน',image:'',url:''},
-{id:'s6',name:'หูฟังไร้สาย',price:1590,cat:'เทคโนโลยี',tags:'เพลง, เทคโนโลยี, เดินทาง, เกม',desc:'สำหรับคนที่ชอบฟังเพลงหรือดูคอนเทนต์',image:'',url:''},
-{id:'s7',name:'เซตอุปกรณ์วาดภาพ',price:690,cat:'งานอดิเรก',tags:'วาดรูป, ศิลปะ, งานอดิเรก, ระบายสี',desc:'เริ่มต้นหรือเติมอุปกรณ์สำหรับสายอาร์ต',image:'',url:''},
-{id:'s8',name:'เซตสกินแคร์พื้นฐาน',price:990,cat:'ความงาม',tags:'สกินแคร์, ดูแลตัวเอง, ความงาม',desc:'ควรเลือกสูตรให้เหมาะกับสภาพผิวของผู้รับ',image:'',url:''}
-];
 let products=[],gender='',budget='';
 function mapProduct(row){return {id:row.id,name:row.name||'',price:Number(row.price)||0,cat:row.category||'อื่น ๆ',tags:row.tags||row.category||'',desc:row.description||'',image:row.image_url||'',url:row.product_url||''}}
 async function loadProducts(){
