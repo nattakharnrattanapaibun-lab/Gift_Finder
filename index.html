@@ -1,13 +1,14 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gift Finder | Find a gift that feels right</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+<style>
 :root {
   --pink:#d87596;
   --pink2:#f7dce6;
@@ -24,6 +25,8 @@ body {
   font-family:Prompt,sans-serif;
   color:var(--ink);
 }
+button,input,textarea {font-family:inherit}
+button {cursor:pointer}
 header {
   max-width:1100px;
   margin:auto;
@@ -45,8 +48,8 @@ nav {display:flex;gap:8px;flex-wrap:wrap}
   border:0;
   border-radius:13px;
   padding:10px 15px;
-  font:500 12px Prompt;
-  cursor:pointer;
+  font-size:12px;
+  font-weight:500;
 }
 .navbtn {
   background:#fff9;
@@ -76,7 +79,7 @@ main {
   margin:10px 0;
 }
 .hero h1 span {color:var(--pink)}
-.hero p {font-size:13px;color:var(--muted);margin:0}
+.hero p {font-size:13px;color:var(--muted)}
 .panel {
   background:#fffdfc;
   border:1px solid var(--line);
@@ -95,10 +98,8 @@ main {
   margin-bottom:20px;
 }
 .num {
-  width:39px;
-  height:39px;
-  display:grid;
-  place-items:center;
+  width:39px;height:39px;
+  display:grid;place-items:center;
   border-radius:13px;
   background:var(--pale);
   color:#b85c7b;
@@ -113,18 +114,18 @@ main {
   font-weight:600;
   margin-bottom:8px;
 }
-.field input,.field textarea,.field select {
+.field input,.field textarea {
   width:100%;
   border:1px solid var(--line);
   border-radius:13px;
   padding:12px 14px;
-  font:400 13px Prompt;
+  font-size:13px;
   color:var(--ink);
   background:white;
   outline:none;
 }
 .field textarea {resize:vertical;min-height:82px}
-.field input:focus,.field textarea:focus,.field select:focus {
+.field input:focus,.field textarea:focus {
   border-color:var(--pink);
   box-shadow:0 0 0 3px #fbe4eb;
 }
@@ -136,13 +137,16 @@ main {
   border-radius:13px;
   padding:10px 14px;
   color:#68545e;
-  font:400 12px Prompt;
-  cursor:pointer;
+  font-size:12px;
 }
 .option.selected {
   background:var(--pale);
   border:1.5px solid var(--pink);
   color:#a64c6c;
+}
+.option:focus-visible,.btn:focus-visible {
+  outline:3px solid #e9a9bf;
+  outline-offset:3px;
 }
 .actions {
   display:flex;
@@ -227,6 +231,7 @@ main {
   justify-content:space-between;
   gap:10px;
   align-items:center;
+  background:white;
 }
 .admincard strong {font-size:12px}
 .admincard small {display:block;color:var(--muted);font-size:10px}
@@ -256,13 +261,14 @@ footer {text-align:center;color:#a18f97;font-size:10px;padding:20px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="brand"><b>🎀</b>gift finder</div>
   <nav>
-    <button class="navbtn active" id="navFind">หาไอเดียของขวัญ</button>
-    <button class="navbtn" id="navAdmin">จัดการสินค้า</button>
+    <button class="navbtn active" id="navFind" type="button">หาไอเดียของขวัญ</button>
+    <button class="navbtn" id="navAdmin" type="button">จัดการสินค้า</button>
   </nav>
 </header>
 
@@ -285,22 +291,25 @@ footer {text-align:center;color:#a18f97;font-size:10px;padding:20px}
       <div class="num">01</div>
       <div><h2>ข้อมูลของผู้รับ</h2><p>เลือกเพศและกรอกอายุของผู้รับ</p></div>
     </div>
+
     <div class="field">
       <label>เพศของผู้รับ</label>
       <div class="options" id="gender">
-        <button class="option" data-value="ผู้หญิง">ผู้หญิง</button>
-        <button class="option" data-value="ผู้ชาย">ผู้ชาย</button>
-        <button class="option" data-value="ไม่ระบุเพศ">ไม่ระบุเพศ</button>
-        <button class="option" data-value="ใช้ได้ทุกเพศ">ใช้ได้ทุกเพศ</button>
+        <button class="option" type="button" data-value="ผู้หญิง">ผู้หญิง</button>
+        <button class="option" type="button" data-value="ผู้ชาย">ผู้ชาย</button>
+        <button class="option" type="button" data-value="ไม่ระบุเพศ">ไม่ระบุเพศ</button>
+        <button class="option" type="button" data-value="ใช้ได้ทุกเพศ">ใช้ได้ทุกเพศ</button>
       </div>
     </div>
+
     <div class="field">
       <label for="age">อายุของผู้รับ</label>
       <input id="age" type="number" min="1" max="120" placeholder="กรอกอายุ เช่น 25">
     </div>
+
     <div class="actions">
       <span></span>
-      <button class="btn primary" id="to2">ถัดไป →</button>
+      <button class="btn primary" id="to2" type="button">ถัดไป →</button>
     </div>
   </div>
 
@@ -309,22 +318,26 @@ footer {text-align:center;color:#a18f97;font-size:10px;padding:20px}
       <div class="num">02</div>
       <div><h2>โอกาสและความชอบ</h2><p>เล่ารายละเอียดได้ตามใจ</p></div>
     </div>
+
     <div class="field">
       <label for="occasion">โอกาสที่จะให้ของขวัญ</label>
       <input id="occasion" placeholder="เช่น วันเกิด วันครบรอบ รับปริญญา">
     </div>
+
     <div class="field">
       <label for="likes">ความชอบของผู้รับ</label>
       <textarea id="likes" placeholder="เช่น ชอบแมว สีชมพู แต่งตัว เล่นเกม อ่านหนังสือ สะสมของ..."></textarea>
       <div class="hint">ยิ่งบอกรายละเอียดมาก ระบบก็ยิ่งจับคู่ไอเดียได้ดีขึ้น</div>
     </div>
+
     <div class="field">
       <label for="avoid">สิ่งที่ไม่อยากให้หรือข้อควรเลี่ยง (ถ้ามี)</label>
       <input id="avoid" placeholder="เช่น ไม่เอาน้ำหอม ไม่ชอบของตั้งโชว์">
     </div>
+
     <div class="actions">
-      <button class="btn secondary" data-back="1">← ย้อนกลับ</button>
-      <button class="btn primary" id="to3">ถัดไป →</button>
+      <button class="btn secondary" type="button" data-back="1">← ย้อนกลับ</button>
+      <button class="btn primary" id="to3" type="button">ถัดไป →</button>
     </div>
   </div>
 
@@ -333,19 +346,21 @@ footer {text-align:center;color:#a18f97;font-size:10px;padding:20px}
       <div class="num">03</div>
       <div><h2>งบประมาณของขวัญ</h2><p>เลือกงบที่ต้องการ</p></div>
     </div>
+
     <div class="field">
       <label>งบประมาณ</label>
       <div class="options" id="budget">
-        <button class="option" data-value="1000">ไม่เกิน 1,000 บาท</button>
-        <button class="option" data-value="2000">ไม่เกิน 2,000 บาท</button>
-        <button class="option" data-value="3000">ไม่เกิน 3,000 บาท</button>
-        <button class="option" data-value="4000">ไม่เกิน 4,000 บาท</button>
-        <button class="option" data-value="unlimited">ไม่จำกัดงบ</button>
+        <button class="option" type="button" data-value="1000">ไม่เกิน 1,000 บาท</button>
+        <button class="option" type="button" data-value="2000">ไม่เกิน 2,000 บาท</button>
+        <button class="option" type="button" data-value="3000">ไม่เกิน 3,000 บาท</button>
+        <button class="option" type="button" data-value="4000">ไม่เกิน 4,000 บาท</button>
+        <button class="option" type="button" data-value="unlimited">ไม่จำกัดงบ</button>
       </div>
     </div>
+
     <div class="actions">
-      <button class="btn secondary" data-back="2">← ย้อนกลับ</button>
-      <button class="btn primary" id="find">ค้นหาของขวัญ ✨</button>
+      <button class="btn secondary" type="button" data-back="2">← ย้อนกลับ</button>
+      <button class="btn primary" id="find" type="button">ค้นหาของขวัญ ✨</button>
     </div>
   </div>
 
@@ -357,8 +372,8 @@ footer {text-align:center;color:#a18f97;font-size:10px;padding:20px}
     <div class="summary" id="summary"></div>
     <div id="resultCards" class="cards"></div>
     <div class="actions">
-      <button class="btn secondary" id="edit">← แก้ไขข้อมูล</button>
-      <button class="btn primary" id="reset">เริ่มใหม่ ↻</button>
+      <button class="btn secondary" id="edit" type="button">← แก้ไขข้อมูล</button>
+      <button class="btn primary" id="reset" type="button">เริ่มใหม่ ↻</button>
     </div>
   </div>
 </section>
@@ -368,14 +383,19 @@ footer {text-align:center;color:#a18f97;font-size:10px;padding:20px}
     <div class="num">✎</div>
     <div><h2>จัดการสินค้า</h2><p>รายการสินค้าจากฐานข้อมูลกลาง</p></div>
   </div>
+
   <div class="notice">
     สินค้าหน้านี้ดึงจาก Supabase → Table Editor → products
     ผู้ดูแลเพิ่มหรือแก้ไขสินค้าได้ใน Supabase ส่วนเว็บไซต์เปิดให้อ่านข้อมูลเท่านั้น
   </div>
+
   <div class="field">
     <label>สินค้าที่บันทึกไว้ (<span id="count">0</span>)</label>
-    <div id="productList" class="adminrow"></div>
+    <div id="productList" class="adminrow">
+      <div class="empty">กำลังโหลดสินค้า...</div>
+    </div>
   </div>
+
   <div class="field">
     <label>ค้นหาสินค้าจากเว็บไซต์ภายนอก</label>
     <p class="hint">พิมพ์คำค้น แล้วเปิด Google Shopping เพื่อค้นหาสินค้าปัจจุบัน</p>
@@ -389,77 +409,64 @@ footer {text-align:center;color:#a18f97;font-size:10px;padding:20px}
 
 <footer>made with ♡ for thoughtful gifting · Gift Finder</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+"use strict";
+
+/* ตั้งค่าการเชื่อมต่อ */
 const SUPABASE_URL = "https://zvpprdzjaseczwqugwko.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_RjcwSxAZKbYJa20r0zHwxw_2hC7pYAS";
 const FUNCTION_URL = SUPABASE_URL + "/functions/v1/gift-recommend";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
+const PRODUCTS_URL = SUPABASE_URL +
+  "/rest/v1/products?select=id,name,price,category,description,image_url,product_url,tags&order=created_at.desc";
 
 let products = [];
 let gender = "";
 let budget = "";
 
-function selectGroup(id, callback) {
-  document.getElementById(id).addEventListener("click", e => {
-    const button = e.target.closest("button[data-value]");
-    if (!button) return;
-    document.querySelectorAll("#" + id + " .option")
-      .forEach(item => item.classList.toggle("selected", item === button));
-    callback(button.dataset.value);
-  });
+/* เรียก Supabase REST API โดยตรง ไม่พึ่ง SDK */
+async function loadProducts() {
+  const box = document.getElementById("productList");
+  box.innerHTML = '<div class="empty">กำลังโหลดสินค้า...</div>';
+
+  try {
+    const response = await fetch(PRODUCTS_URL, {
+      method: "GET",
+      headers: {
+        "apikey": SUPABASE_PUBLISHABLE_KEY
+      }
+    });
+
+    const text = await response.text();
+    let data;
+
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error("เซิร์ฟเวอร์ส่งข้อมูลสินค้าไม่ถูกต้อง");
+    }
+
+    if (!response.ok) {
+      throw new Error(data.message || data.error || "HTTP " + response.status);
+    }
+
+    products = Array.isArray(data) ? data : [];
+    renderProducts();
+
+  } catch (error) {
+    console.error("Load products error:", error);
+    box.innerHTML = "";
+    const message = document.createElement("div");
+    message.className = "empty";
+    message.textContent = "โหลดสินค้าไม่สำเร็จ: " + error.message;
+    box.append(message);
+  }
 }
 
-selectGroup("gender", value => gender = value);
-selectGroup("budget", value => budget = value);
-
-function showStep(number) {
-  [1,2,3].forEach(i => {
-    document.getElementById("step" + i).classList.toggle("hidden", i !== number);
-  });
-  document.getElementById("result").classList.add("hidden");
-  document.querySelectorAll(".progress .bar")
-    .forEach((bar,i) => bar.classList.toggle("on", i < number));
-}
-
-document.getElementById("to2").onclick = () => {
-  const age = Number(document.getElementById("age").value);
-  if (!gender) return alert("เลือกเพศของผู้รับก่อนนะ ♡");
-  if (!age || age < 1 || age > 120) return alert("กรอกอายุให้ถูกต้องก่อนนะ ♡");
-  showStep(2);
-};
-
-document.getElementById("to3").onclick = () => {
-  const occasion = document.getElementById("occasion").value.trim();
-  const likes = document.getElementById("likes").value.trim();
-  if (!occasion || !likes) return alert("กรอกโอกาสและความชอบก่อนนะ ♡");
-  showStep(3);
-};
-
-document.querySelectorAll("[data-back]").forEach(button => {
-  button.onclick = () => showStep(Number(button.dataset.back));
-});
-
-function showTab(tab) {
-  document.getElementById("finder").classList.toggle("hidden", tab !== "find");
-  document.getElementById("admin").classList.toggle("hidden", tab !== "admin");
-  document.getElementById("navFind").classList.toggle("active", tab === "find");
-  document.getElementById("navAdmin").classList.toggle("active", tab === "admin");
-}
-
-document.getElementById("navFind").onclick = () => showTab("find");
-document.getElementById("navAdmin").onclick = () => {
-  showTab("admin");
-  loadProducts();
-};
-
+/* แสดงรายการสินค้า */
 function renderProducts() {
   const count = document.getElementById("count");
   const box = document.getElementById("productList");
+
   count.textContent = products.length;
   box.innerHTML = "";
 
@@ -471,34 +478,117 @@ function renderProducts() {
   products.forEach(product => {
     const card = document.createElement("div");
     card.className = "admincard";
+
+    const info = document.createElement("div");
     const name = document.createElement("strong");
     name.textContent = product.name || "สินค้า";
+
     const price = document.createElement("small");
-    price.textContent = Number(product.price).toLocaleString() + " บาท · " + (product.category || "อื่น ๆ");
-    const info = document.createElement("div");
+    price.textContent =
+      Number(product.price).toLocaleString() + " บาท · " +
+      (product.category || "อื่น ๆ");
+
     info.append(name, price);
     card.append(info);
     box.append(card);
   });
 }
 
-async function loadProducts() {
-  const {data,error} = await supabaseClient
-    .from("products")
-    .select("id,name,price,category,description,image_url,product_url,tags")
-    .order("created_at", {ascending:false});
+/* เลือกตัวเลือก */
+function selectGroup(id, callback) {
+  const container = document.getElementById(id);
 
-  if (error) {
-    console.error("Supabase products error:", error);
-    document.getElementById("productList").innerHTML =
-      '<div class="empty">โหลดสินค้าไม่สำเร็จ: ' + error.message + '</div>';
+  container.addEventListener("click", event => {
+    const button = event.target.closest("button[data-value]");
+    if (!button) return;
+
+    container.querySelectorAll(".option").forEach(item => {
+      item.classList.toggle("selected", item === button);
+      item.setAttribute("aria-pressed", item === button ? "true" : "false");
+    });
+
+    callback(button.dataset.value);
+  });
+}
+
+selectGroup("gender", value => {
+  gender = value;
+});
+
+selectGroup("budget", value => {
+  budget = value;
+});
+
+/* เปลี่ยนขั้นตอน */
+function showStep(number) {
+  [1, 2, 3].forEach(i => {
+    document.getElementById("step" + i)
+      .classList.toggle("hidden", i !== number);
+  });
+
+  document.getElementById("result").classList.add("hidden");
+
+  document.querySelectorAll(".progress .bar").forEach((bar, index) => {
+    bar.classList.toggle("on", index < number);
+  });
+}
+
+/* ตรวจข้อมูลผู้รับ */
+document.getElementById("to2").addEventListener("click", () => {
+  const age = Number(document.getElementById("age").value);
+
+  if (!gender) {
+    alert("เลือกเพศของผู้รับก่อนนะ ♡");
     return;
   }
 
-  products = data || [];
-  renderProducts();
+  if (!age || age < 1 || age > 120) {
+    alert("กรอกอายุให้ถูกต้องก่อนนะ ♡");
+    return;
+  }
+
+  showStep(2);
+});
+
+/* ตรวจโอกาสและความชอบ */
+document.getElementById("to3").addEventListener("click", () => {
+  const occasion = document.getElementById("occasion").value.trim();
+  const likes = document.getElementById("likes").value.trim();
+
+  if (!occasion || !likes) {
+    alert("กรอกโอกาสและความชอบก่อนนะ ♡");
+    return;
+  }
+
+  showStep(3);
+});
+
+/* ย้อนกลับ */
+document.querySelectorAll("[data-back]").forEach(button => {
+  button.addEventListener("click", () => {
+    showStep(Number(button.dataset.back));
+  });
+});
+
+/* เปลี่ยนหน้า */
+function showTab(tab) {
+  document.getElementById("finder").classList.toggle("hidden", tab !== "find");
+  document.getElementById("admin").classList.toggle("hidden", tab !== "admin");
+
+  document.getElementById("navFind").classList.toggle("active", tab === "find");
+  document.getElementById("navAdmin").classList.toggle("active", tab === "admin");
 }
 
+document.getElementById("navFind").addEventListener("click", () => {
+  showTab("find");
+});
+
+document.getElementById("navAdmin").addEventListener("click", () => {
+  showTab("admin");
+  loadProducts();
+});
+
+/* สร้างการ์ดสินค้า */
 function createGiftCard(product) {
   const card = document.createElement("article");
   card.className = "gift";
@@ -510,7 +600,10 @@ function createGiftCard(product) {
     const image = document.createElement("img");
     image.src = product.image_url;
     image.alt = product.name || "สินค้า";
-    image.onerror = () => picture.textContent = "🎁";
+    image.onerror = () => {
+      picture.innerHTML = "";
+      picture.textContent = "🎁";
+    };
     picture.append(image);
   } else {
     picture.textContent = "🎁";
@@ -534,8 +627,9 @@ function createGiftCard(product) {
   reason.textContent = product.reason || "เหมาะกับความชอบของผู้รับ";
 
   const tags = document.createElement("div");
+
   if (product.tags) {
-    String(product.tags).split(",").filter(Boolean).slice(0,4).forEach(tag => {
+    String(product.tags).split(",").filter(Boolean).slice(0, 4).forEach(tag => {
       const span = document.createElement("span");
       span.className = "tag";
       span.textContent = tag.trim();
@@ -556,16 +650,18 @@ function createGiftCard(product) {
   }
 
   const search = document.createElement("a");
-  search.href = "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(product.name || "ของขวัญ");
+  search.href = "https://www.google.com/search?tbm=shop&q=" +
+    encodeURIComponent(product.name || "ของขวัญ");
   search.target = "_blank";
   search.rel = "noopener noreferrer";
   search.textContent = "ค้นหาร้านค้า ↗";
   links.append(search);
 
-  card.append(picture,name,description,price,label,reason,tags,links);
+  card.append(picture, name, description, price, label, reason, tags, links);
   return card;
 }
 
+/* เรียก AI แนะนำของขวัญ */
 async function renderResults() {
   const age = document.getElementById("age").value;
   const occasion = document.getElementById("occasion").value.trim();
@@ -580,27 +676,35 @@ async function renderResults() {
     "สิ่งที่ควรเลี่ยง: " + (avoid || "ไม่ได้ระบุ")
   ].join("\n");
 
-  const budgetValue = budget === "unlimited" ? "ไม่จำกัดงบ" : Number(budget);
+  const budgetValue = budget === "unlimited"
+    ? "ไม่จำกัดงบ"
+    : Number(budget);
+
   const summary = document.getElementById("summary");
   const box = document.getElementById("resultCards");
 
   document.getElementById("result").classList.remove("hidden");
-  [1,2,3].forEach(i => document.getElementById("step" + i).classList.add("hidden"));
-  document.querySelectorAll(".progress .bar").forEach(bar => bar.classList.add("on"));
+  [1, 2, 3].forEach(i => {
+    document.getElementById("step" + i).classList.add("hidden");
+  });
+
+  document.querySelectorAll(".progress .bar").forEach(bar => {
+    bar.classList.add("on");
+  });
 
   summary.textContent = "กำลังวิเคราะห์ความชอบของผู้รับ...";
-  box.innerHTML = '<div class="empty">AI กำลังวิเคราะห์ของขวัญให้ รอสักครู่นะ ♡</div>';
+  box.innerHTML =
+    '<div class="empty">AI กำลังวิเคราะห์ของขวัญให้ รอสักครู่นะ ♡</div>';
 
   try {
     const response = await fetch(FUNCTION_URL, {
       method: "POST",
-  headers: {
-  "Content-Type": "application/json",
-  "apikey": SUPABASE_PUBLISHABLE_KEY
-},
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_PUBLISHABLE_KEY
       },
       body: JSON.stringify({
-        recipientDescription,
+        recipientDescription: recipientDescription,
         budget: budgetValue
       })
     });
@@ -611,35 +715,47 @@ async function renderResults() {
     try {
       data = JSON.parse(responseText);
     } catch {
-      throw new Error("เซิร์ฟเวอร์ส่งข้อมูลที่อ่านไม่ได้: " + responseText.slice(0,200));
+      throw new Error(
+        "เซิร์ฟเวอร์ส่งข้อมูลที่อ่านไม่ได้: " + responseText.slice(0, 200)
+      );
     }
 
     if (!response.ok) {
       throw new Error(data.error || "HTTP " + response.status);
     }
 
-    summary.textContent = data.summary || "AI วิเคราะห์ข้อมูลเรียบร้อยแล้ว";
+    summary.textContent =
+      data.summary || "AI วิเคราะห์ข้อมูลเรียบร้อยแล้ว";
 
     const recommendations = Array.isArray(data.recommendations)
       ? data.recommendations
       : [];
 
     const cap = budget === "unlimited" ? Infinity : Number(budget);
-    const list = recommendations.filter(product => Number(product.price) <= cap);
+
+    const list = recommendations.filter(product => {
+      return Number(product.price) <= cap;
+    });
 
     box.innerHTML = "";
 
     if (!list.length) {
-      box.innerHTML = '<div class="empty">ยังไม่พบสินค้าที่เหมาะสมในงบนี้ ลองเพิ่มสินค้าในระบบนะ ♡</div>';
+      box.innerHTML =
+        '<div class="empty">ยังไม่พบสินค้าที่เหมาะสมในงบนี้ ลองเพิ่มสินค้าในระบบนะ ♡</div>';
       return;
     }
 
-    list.forEach(product => box.append(createGiftCard(product)));
+    list.forEach(product => {
+      box.append(createGiftCard(product));
+    });
 
   } catch (error) {
     console.error("Gift Finder error:", error);
+
     summary.textContent = "ขออภัย เกิดข้อผิดพลาดในการแนะนำของขวัญ";
+
     box.innerHTML = "";
+
     const message = document.createElement("div");
     message.className = "empty";
     message.textContent = error.message || "กรุณาลองใหม่อีกครั้ง";
@@ -647,8 +763,12 @@ async function renderResults() {
   }
 }
 
-document.getElementById("find").onclick = async () => {
-  if (!budget) return alert("เลือกงบประมาณก่อนนะ ♡");
+/* ปุ่มค้นหาของขวัญ */
+document.getElementById("find").addEventListener("click", async () => {
+  if (!budget) {
+    alert("เลือกงบประมาณก่อนนะ ♡");
+    return;
+  }
 
   const button = document.getElementById("find");
   button.disabled = true;
@@ -660,29 +780,49 @@ document.getElementById("find").onclick = async () => {
     button.disabled = false;
     button.textContent = "ค้นหาของขวัญ ✨";
   }
-};
+});
 
-document.getElementById("edit").onclick = () => showStep(3);
+/* แก้ไขข้อมูล */
+document.getElementById("edit").addEventListener("click", () => {
+  showStep(3);
+});
 
-document.getElementById("reset").onclick = () => {
+/* เริ่มใหม่ */
+document.getElementById("reset").addEventListener("click", () => {
   gender = "";
   budget = "";
-  document.querySelectorAll("input,textarea").forEach(input => input.value = "");
-  document.querySelectorAll(".option").forEach(button => button.classList.remove("selected"));
-  showStep(1);
-};
 
-document.getElementById("externalSearch").onclick = () => {
+  document.querySelectorAll("input, textarea").forEach(input => {
+    input.value = "";
+  });
+
+  document.querySelectorAll(".option").forEach(button => {
+    button.classList.remove("selected");
+    button.setAttribute("aria-pressed", "false");
+  });
+
+  showStep(1);
+});
+
+/* ค้นหาสินค้าภายนอก */
+document.getElementById("externalSearch").addEventListener("click", () => {
   const query = document.getElementById("externalQuery").value.trim();
-  if (!query) return alert("พิมพ์คำค้นก่อนนะ");
+
+  if (!query) {
+    alert("พิมพ์คำค้นก่อนนะ");
+    return;
+  }
+
   window.open(
     "https://www.google.com/search?tbm=shop&q=" + encodeURIComponent(query),
     "_blank",
     "noopener"
   );
-};
+});
 
+/* โหลดสินค้าเริ่มต้น */
 loadProducts();
+
 </script>
 </body>
 </html>
