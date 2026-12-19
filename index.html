@@ -1,63 +1,545 @@
+
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gift Finder | Find a gift that feels right</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
-:root{--pink:#d87596;--pink2:#f7dce6;--pale:#fff3f6;--ink:#493943;--muted:#907f87;--line:#f0dce3;--cream:#fffaf8;--green:#6b9b82}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#fffaf7,#fff0f5 58%,#f7f2ff);font-family:Prompt,sans-serif;color:var(--ink)}
-header{max-width:1100px;margin:auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-size:22px;font-weight:700}.brand b{background:#f8d6e1;border-radius:13px;padding:7px;margin-right:8px}
-nav{display:flex;gap:8px;flex-wrap:wrap}.navbtn,.btn{border:0;border-radius:13px;padding:10px 15px;font:500 12px Prompt;cursor:pointer}.navbtn{background:#fff9;border:1px solid var(--line);color:var(--ink)}.navbtn.active{background:var(--pale);border-color:var(--pink);color:#a64c6c}
-main{max-width:1000px;margin:0 auto 55px;padding:0 18px}.hero{text-align:center;padding:32px 8px 24px}.eyebrow{font-size:10px;letter-spacing:2px;color:#c96c8b;font-weight:600}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.25;margin:10px 0}.hero h1 span{color:var(--pink)}.hero p{font-size:13px;color:var(--muted);margin:0}
-.panel{background:#fffdfc;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 55px #a65d7410;margin-bottom:18px}
-.progress{display:flex;gap:7px;margin-bottom:25px}.bar{height:5px;flex:1;background:#f3e7eb;border-radius:9px}.bar.on{background:var(--pink)}
-.head{display:flex;gap:12px;align-items:center;margin-bottom:20px}.num{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:var(--pale);color:#b85c7b;font-weight:600}.head h2{font-size:18px;margin:0}.head p{font-size:11px;color:var(--muted);margin:3px 0 0}
-.field{margin:19px 0}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px 14px;font:400 13px Prompt;color:var(--ink);background:white;outline:none}.field textarea{resize:vertical;min-height:82px}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #fbe4eb}.hint{font-size:10px;color:var(--muted);margin-top:5px}
-.options{display:flex;flex-wrap:wrap;gap:8px}.option{border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px 14px;color:#68545e;font:400 12px Prompt;cursor:pointer}.option.selected{background:var(--pale);border:1.5px solid var(--pink);color:#a64c6c}
-.actions{display:flex;justify-content:space-between;gap:10px;margin-top:25px}.btn.primary{background:var(--pink);color:white}.btn.secondary{background:#f8eef1;color:#795c68}.btn.dark{background:var(--ink);color:white}.btn.light{background:white;border:1px solid var(--line);color:var(--ink)}.hidden{display:none!important}
-.summary{background:#fff2f5;border-radius:14px;padding:13px;font-size:12px;line-height:1.9;margin:15px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.gift{border:1px solid var(--line);border-radius:17px;padding:13px;background:white;display:flex;flex-direction:column}.gift .pic{height:125px;border-radius:13px;background:linear-gradient(135deg,#fff0f4,#f8f1ff);display:grid;place-items:center;font-size:42px;overflow:hidden}.gift .pic img{width:100%;height:100%;object-fit:cover}.gift h3{font-size:14px;margin:10px 0 3px}.gift p{font-size:11px;color:var(--muted);line-height:1.55;margin:3px 0}.price{color:#b34f72;font-size:13px;font-weight:600;margin:5px 0}.tag{display:inline-block;background:#fff1f5;color:#a64c6c;padding:3px 8px;border-radius:20px;font-size:9px;margin:3px 3px 0 0}.match{font-size:10px;color:var(--green);font-weight:600;margin:5px 0}.gift .buy{margin-top:auto;padding-top:10px;display:flex;gap:6px;flex-wrap:wrap}.buy a{font-size:10px;color:#a64c6c;text-decoration:none;border:1px solid var(--pink2);padding:7px 9px;border-radius:10px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.adminrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admincard{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}.admincard strong{font-size:12px}.admincard small{display:block;color:var(--muted);font-size:10px}.admincard button{border:0;background:#fff0f4;color:#a64c6c;border-radius:9px;padding:7px 9px;font:11px Prompt}
-.notice{font-size:11px;color:#826b75;background:#fff5f7;border:1px solid var(--line);padding:12px;border-radius:13px;line-height:1.7}.empty{text-align:center;padding:30px;color:var(--muted);font-size:12px}
-footer{text-align:center;color:#a18f97;font-size:10px;padding:20px}
-@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.two,.adminrow{grid-template-columns:1fr}.actions .btn{flex:1}.panel{border-radius:20px}.hero{padding-top:22px}}
+
+:root{
+  --pink:#d87596;
+  --pink2:#f7dce6;
+  --pale:#fff3f6;
+  --ink:#493943;
+  --muted:#907f87;
+  --line:#f0dce3;
+  --cream:#fffaf8;
+  --green:#6b9b82;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:linear-gradient(140deg,#fffaf7,#fff0f5 58%,#f7f2ff);
+  font-family:Prompt,sans-serif;
+  color:var(--ink);
+}
+
+header{
+  max-width:1100px;
+  margin:auto;
+  padding:18px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.brand{font-size:22px;font-weight:700}
+
+.brand b{
+  background:#f8d6e1;
+  border-radius:13px;
+  padding:7px;
+  margin-right:8px;
+}
+
+nav{display:flex;gap:8px;flex-wrap:wrap}
+
+.navbtn,.btn{
+  border:0;
+  border-radius:13px;
+  padding:10px 15px;
+  font:500 12px Prompt;
+  cursor:pointer;
+}
+
+.navbtn{
+  background:#fff9;
+  border:1px solid var(--line);
+  color:var(--ink);
+}
+
+.navbtn.active{
+  background:var(--pale);
+  border-color:var(--pink);
+  color:#a64c6c;
+}
+
+main{
+  max-width:1000px;
+  margin:0 auto 55px;
+  padding:0 18px;
+}
+
+.hero{text-align:center;padding:32px 8px 24px}
+
+.eyebrow{
+  font-size:10px;
+  letter-spacing:2px;
+  color:#c96c8b;
+  font-weight:600;
+}
+
+.hero h1{
+  font-size:clamp(30px,5vw,46px);
+  line-height:1.25;
+  margin:10px 0;
+}
+
+.hero h1 span{color:var(--pink)}
+
+.hero p{
+  font-size:13px;
+  color:var(--muted);
+  margin:0;
+}
+
+.panel{
+  background:#fffdfc;
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:clamp(18px,4vw,30px);
+  box-shadow:0 18px 55px #a65d7410;
+  margin-bottom:18px;
+}
+
+.progress{display:flex;gap:7px;margin-bottom:25px}
+
+.bar{
+  height:5px;
+  flex:1;
+  background:#f3e7eb;
+  border-radius:9px;
+}
+
+.bar.on{background:var(--pink)}
+
+.head{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.num{
+  width:39px;
+  height:39px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  background:var(--pale);
+  color:#b85c7b;
+  font-weight:600;
+}
+
+.head h2{font-size:18px;margin:0}
+
+.head p{
+  font-size:11px;
+  color:var(--muted);
+  margin:3px 0 0;
+}
+
+.field{margin:19px 0}
+
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:8px;
+}
+
+.field input,.field textarea,.field select{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:12px 14px;
+  font:400 13px Prompt;
+  color:var(--ink);
+  background:white;
+  outline:none;
+}
+
+.field textarea{resize:vertical;min-height:82px}
+
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:var(--pink);
+  box-shadow:0 0 0 3px #fbe4eb;
+}
+
+.hint{font-size:10px;color:var(--muted);margin-top:5px}
+
+.options{display:flex;flex-wrap:wrap;gap:8px}
+
+.option{
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:13px;
+  padding:10px 14px;
+  color:#68545e;
+  font:400 12px Prompt;
+  cursor:pointer;
+}
+
+.option.selected{
+  background:var(--pale);
+  border:1.5px solid var(--pink);
+  color:#a64c6c;
+}
+
+.actions{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:25px;
+}
+
+.btn.primary{background:var(--pink);color:white}
+.btn.secondary{background:#f8eef1;color:#795c68}
+.btn.dark{background:var(--ink);color:white}
+.btn.light{background:white;border:1px solid var(--line);color:var(--ink)}
+
+.btn:disabled{opacity:.6;cursor:not-allowed}
+
+.hidden{display:none!important}
+
+.summary{
+  background:#fff2f5;
+  border-radius:14px;
+  padding:13px;
+  font-size:12px;
+  line-height:1.9;
+  margin:15px 0;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:13px;
+}
+
+.gift{
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:13px;
+  background:white;
+  display:flex;
+  flex-direction:column;
+}
+
+.gift .pic{
+  height:160px;
+  border-radius:13px;
+  background:linear-gradient(135deg,#fff0f4,#f8f1ff);
+  display:grid;
+  place-items:center;
+  font-size:42px;
+  overflow:hidden;
+}
+
+.gift .pic img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.gift h3{font-size:14px;margin:10px 0 3px}
+
+.gift p{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.55;
+  margin:3px 0;
+}
+
+.price{
+  color:#b34f72;
+  font-size:13px;
+  font-weight:600;
+  margin:5px 0;
+}
+
+.tag{
+  display:inline-block;
+  background:#fff1f5;
+  color:#a64c6c;
+  padding:3px 8px;
+  border-radius:20px;
+  font-size:9px;
+  margin:3px 3px 0 0;
+}
+
+.match{
+  font-size:10px;
+  color:var(--green);
+  font-weight:600;
+  margin:5px 0;
+}
+
+.gift .buy{
+  margin-top:auto;
+  padding-top:10px;
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.buy a{
+  font-size:10px;
+  color:#a64c6c;
+  text-decoration:none;
+  border:1px solid var(--pink2);
+  padding:7px 9px;
+  border-radius:10px;
+}
+
+.two,.adminrow{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.admincard{
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+
+.admincard strong{font-size:12px}
+
+.admincard small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.notice{
+  font-size:11px;
+  color:#826b75;
+  background:#fff5f7;
+  border:1px solid var(--line);
+  padding:12px;
+  border-radius:13px;
+  line-height:1.7;
+}
+
+.empty{
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  font-size:12px;
+  grid-column:1/-1;
+}
+
+footer{
+  text-align:center;
+  color:#a18f97;
+  font-size:10px;
+  padding:20px;
+}
+
+@media(max-width:600px){
+  header{align-items:flex-start;flex-direction:column}
+  .two,.adminrow{grid-template-columns:1fr}
+  .actions .btn{flex:1}
+  .panel{border-radius:20px}
+  .hero{padding-top:22px}
+}
 </style>
 </head>
+
 <body>
-<header><div class="brand"><b>🎀</b>gift finder</div><nav><button class="navbtn active" id="navFind">หาไอเดียของขวัญ</button><button class="navbtn" id="navAdmin">จัดการสินค้า</button></nav></header>
+
+<header>
+  <div class="brand"><b>🎀</b>gift finder</div>
+  <nav>
+    <button class="navbtn active" id="navFind">หาไอเดียของขวัญ</button>
+    <button class="navbtn" id="navAdmin">จัดการสินค้า</button>
+  </nav>
+</header>
+
 <main>
-<section class="hero"><div class="eyebrow">FIND A GIFT THAT FEELS RIGHT</div><h1>ของขวัญที่ใช่<br><span>เริ่มจากคนที่เราใส่ใจ</span></h1><p>บอกเราเกี่ยวกับผู้รับ แล้วค้นหาของขวัญที่เหมาะกับเขา</p></section>
+
+<section class="hero">
+  <div class="eyebrow">FIND A GIFT THAT FEELS RIGHT</div>
+  <h1>ของขวัญที่ใช่<br><span>เริ่มจากคนที่เราใส่ใจ</span></h1>
+  <p>บอกเราเกี่ยวกับผู้รับ แล้วค้นหาของขวัญที่เหมาะกับเขา</p>
+</section>
+
 <section id="finder" class="panel">
-<div class="progress"><div class="bar on"></div><div class="bar"></div><div class="bar"></div></div>
-<div id="step1"><div class="head"><div class="num">01</div><div><h2>ข้อมูลของผู้รับ</h2><p>เลือกเพศและกรอกอายุของผู้รับ</p></div></div>
-<div class="field"><label>เพศของผู้รับ</label><div class="options" id="gender"><button class="option" data-value="ผู้หญิง">ผู้หญิง</button><button class="option" data-value="ผู้ชาย">ผู้ชาย</button><button class="option" data-value="ไม่ระบุเพศ">ไม่ระบุเพศ</button><button class="option" data-value="ใช้ได้ทุกเพศ">ใช้ได้ทุกเพศ</button></div></div>
-<div class="field"><label for="age">อายุของผู้รับ</label><input id="age" type="number" min="1" max="120" placeholder="กรอกอายุ เช่น 25"></div>
-<div class="actions"><span></span><button class="btn primary" id="to2">ถัดไป →</button></div></div>
-<div id="step2" class="hidden"><div class="head"><div class="num">02</div><div><h2>โอกาสและความชอบ</h2><p>เล่ารายละเอียดได้ตามใจ</p></div></div>
-<div class="field"><label for="occasion">โอกาสที่จะให้ของขวัญ</label><input id="occasion" placeholder="เช่น วันเกิด วันครบรอบ รับปริญญา"></div>
-<div class="field"><label for="likes">ความชอบของผู้รับ</label><textarea id="likes" placeholder="เช่น ชอบแมว สีชมพู แต่งตัว เล่นเกม อ่านหนังสือ สะสมของ..."></textarea><div class="hint">ยิ่งบอกรายละเอียดมาก ระบบก็ยิ่งจับคู่ไอเดียได้ดีขึ้น</div></div>
-<div class="field"><label for="avoid">สิ่งที่ไม่อยากให้หรือข้อควรเลี่ยง (ถ้ามี)</label><input id="avoid" placeholder="เช่น ไม่เอาน้ำหอม ไม่ชอบของตั้งโชว์"></div>
-<div class="actions"><button class="btn secondary" data-back="1">← ย้อนกลับ</button><button class="btn primary" id="to3">ถัดไป →</button></div></div>
-<div id="step3" class="hidden"><div class="head"><div class="num">03</div><div><h2>งบประมาณของขวัญ</h2><p>เลือกงบที่ต้องการ</p></div></div>
-<div class="field"><label>งบประมาณ</label><div class="options" id="budget"><button class="option" data-value="1000">ไม่เกิน 1,000 บาท</button><button class="option" data-value="2000">ไม่เกิน 2,000 บาท</button><button class="option" data-value="3000">ไม่เกิน 3,000 บาท</button><button class="option" data-value="4000">ไม่เกิน 4,000 บาท</button><button class="option" data-value="unlimited">ไม่จำกัดงบ</button></div></div>
-<div class="actions"><button class="btn secondary" data-back="2">← ย้อนกลับ</button><button class="btn primary" id="find">ค้นหาของขวัญ ✨</button></div></div>
-<div id="result" class="hidden"><div class="head"><div class="num">♡</div><div><h2>ของขวัญที่น่าจะเหมาะกับผู้รับ</h2><p>เรียงตามความใกล้เคียงกับความชอบและงบประมาณ</p></div></div><div class="summary" id="summary"></div><div id="resultCards" class="cards"></div><div class="actions"><button class="btn secondary" id="edit">← แก้ไขข้อมูล</button><button class="btn primary" id="reset">เริ่มใหม่ ↻</button></div></div>
+
+<div class="progress">
+  <div class="bar on"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+</div>
+
+<div id="step1">
+  <div class="head">
+    <div class="num">01</div>
+    <div>
+      <h2>ข้อมูลของผู้รับ</h2>
+      <p>เลือกเพศและกรอกอายุของผู้รับ</p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>เพศของผู้รับ</label>
+    <div class="options" id="gender">
+      <button class="option" data-value="ผู้หญิง">ผู้หญิง</button>
+      <button class="option" data-value="ผู้ชาย">ผู้ชาย</button>
+      <button class="option" data-value="ไม่ระบุเพศ">ไม่ระบุเพศ</button>
+      <button class="option" data-value="ใช้ได้ทุกเพศ">ใช้ได้ทุกเพศ</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="age">อายุของผู้รับ</label>
+    <input id="age" type="number" min="1" max="120" placeholder="กรอกอายุ เช่น 25">
+  </div>
+
+  <div class="actions">
+    <span></span>
+    <button class="btn primary" id="to2">ถัดไป →</button>
+  </div>
+</div>
+
+<div id="step2" class="hidden">
+  <div class="head">
+    <div class="num">02</div>
+    <div>
+      <h2>โอกาสและความชอบ</h2>
+      <p>เล่ารายละเอียดได้ตามใจ</p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="occasion">โอกาสที่จะให้ของขวัญ</label>
+    <input id="occasion" placeholder="เช่น วันเกิด วันครบรอบ รับปริญญา">
+  </div>
+
+  <div class="field">
+    <label for="likes">ความชอบของผู้รับ</label>
+    <textarea id="likes" placeholder="เช่น ชอบแมว สีชมพู แต่งตัว เล่นเกม อ่านหนังสือ สะสมของ..."></textarea>
+    <div class="hint">ยิ่งบอกรายละเอียดมาก ระบบก็ยิ่งจับคู่ไอเดียได้ดีขึ้น</div>
+  </div>
+
+  <div class="field">
+    <label for="avoid">สิ่งที่ไม่อยากให้หรือข้อควรเลี่ยง (ถ้ามี)</label>
+    <input id="avoid" placeholder="เช่น ไม่เอาน้ำหอม ไม่ชอบของตั้งโชว์">
+  </div>
+
+  <div class="actions">
+    <button class="btn secondary" data-back="1">← ย้อนกลับ</button>
+    <button class="btn primary" id="to3">ถัดไป →</button>
+  </div>
+</div>
+
+<div id="step3" class="hidden">
+  <div class="head">
+    <div class="num">03</div>
+    <div>
+      <h2>งบประมาณของขวัญ</h2>
+      <p>เลือกงบที่ต้องการ</p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>งบประมาณ</label>
+    <div class="options" id="budget">
+      <button class="option" data-value="1000">ไม่เกิน 1,000 บาท</button>
+      <button class="option" data-value="2000">ไม่เกิน 2,000 บาท</button>
+      <button class="option" data-value="3000">ไม่เกิน 3,000 บาท</button>
+      <button class="option" data-value="4000">ไม่เกิน 4,000 บาท</button>
+      <button class="option" data-value="unlimited">ไม่จำกัดงบ</button>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn secondary" data-back="2">← ย้อนกลับ</button>
+    <button class="btn primary" id="find">ค้นหาของขวัญ ✨</button>
+  </div>
+</div>
+
+<div id="result" class="hidden">
+  <div class="head">
+    <div class="num">♡</div>
+    <div>
+      <h2>ของขวัญที่น่าจะเหมาะกับผู้รับ</h2>
+      <p>คำแนะนำจาก AI ตามความชอบและงบประมาณ</p>
+    </div>
+  </div>
+
+  <div class="summary" id="summary"></div>
+  <div id="resultCards" class="cards"></div>
+
+  <div class="actions">
+    <button class="btn secondary" id="edit">← แก้ไขข้อมูล</button>
+    <button class="btn primary" id="reset">เริ่มใหม่ ↻</button>
+  </div>
+</div>
+
 </section>
+
 <section id="admin" class="panel hidden">
-<div class="head"><div class="num">✎</div><div><h2>จัดการสินค้า</h2><p>รายการสินค้าจากฐานข้อมูลกลาง</p></div></div>
-<div class="notice">สินค้าหน้านี้ดึงจาก Supabase → Table Editor → products ผู้ดูแลเพิ่มหรือแก้ไขสินค้าได้ใน Supabase ส่วนเว็บไซต์เปิดให้อ่านข้อมูลเท่านั้น</div>
-<div class="field"><label>สินค้าที่บันทึกไว้ (<span id="count">0</span>)</label><div id="productList" class="adminrow"></div></div>
-<div class="field"><label>ค้นหาสินค้าจากเว็บไซต์ภายนอก</label><p class="hint">พิมพ์คำค้น แล้วเปิด Google Shopping เพื่อค้นหาสินค้าปัจจุบัน</p><div class="two"><input id="externalQuery" placeholder="เช่น ของขวัญคนชอบแมว"><button class="btn dark" id="externalSearch" type="button">ค้นหาสินค้าออนไลน์ ↗</button></div></div>
+  <div class="head">
+    <div class="num">✎</div>
+    <div>
+      <h2>จัดการสินค้า</h2>
+      <p>รายการสินค้าจากฐานข้อมูลกลาง</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    สินค้าหน้านี้ดึงจาก Supabase → Table Editor → products
+    ผู้ดูแลเพิ่มหรือแก้ไขสินค้าได้ใน Supabase ส่วนเว็บไซต์เปิดให้อ่านข้อมูลเท่านั้น
+  </div>
+
+  <div class="field">
+    <label>สินค้าที่บันทึกไว้ (<span id="count">0</span>)</label>
+    <div id="productList" class="adminrow"></div>
+  </div>
+
+  <div class="field">
+    <label>ค้นหาสินค้าจากเว็บไซต์ภายนอก</label>
+    <p class="hint">พิมพ์คำค้น แล้วเปิด Google Shopping เพื่อค้นหาสินค้าปัจจุบัน</p>
+    <div class="two">
+      <input id="externalQuery" placeholder="เช่น ของขวัญคนชอบแมว">
+      <button class="btn dark" id="externalSearch" type="button">ค้นหาสินค้าออนไลน์ ↗</button>
+    </div>
+  </div>
 </section>
-</main><footer>made with ♡ for thoughtful gifting · Gift Finder</footer>
+
+</main>
+
+<footer>made with ♡ for thoughtful gifting · Gift Finder</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL="https://zvpprdzjaseczwqugwko.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_RjcwSxAZKbYJa20r0zHwxw_2hC7pYAS";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let products=[],gender='',budget='';
 
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_RjcwSxAZKbYJa20r0zHwxw_2hC7pYAS";
+
+const supabaseClient=window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let products=[];
+let gender='';
+let budget='';
+
+// แปลงข้อมูลสินค้าจาก Supabase
 function mapProduct(row){
   return {
     id:row.id,
@@ -71,6 +553,7 @@ function mapProduct(row){
   };
 }
 
+// โหลดสินค้า
 async function loadProducts(){
   const {data,error}=await supabaseClient
     .from('products')
@@ -78,11 +561,9 @@ async function loadProducts(){
     .order('created_at',{ascending:false});
 
   if(error){
-    console.error('Supabase loadProducts error:',error);
+    console.error('Supabase error:',error);
     products=[];
     renderProducts();
-    document.getElementById('productList').innerHTML =
-      '<div class="empty">โหลดสินค้าไม่สำเร็จ: '+escapeHtml(error.message)+'</div>';
     return;
   }
 
@@ -90,146 +571,366 @@ async function loadProducts(){
   renderProducts();
 }
 
+// ป้องกัน HTML ที่ไม่ปลอดภัย
 function escapeHtml(value){
-  return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  return String(value??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
 }
 
+// เลือกตัวเลือก
 function selectGroup(id,callback){
   document.getElementById(id).addEventListener('click',e=>{
     const b=e.target.closest('button[data-value]');
     if(!b)return;
-    document.querySelectorAll('#'+id+' .option').forEach(x=>x.classList.toggle('selected',x===b));
+
+    document.querySelectorAll('#'+id+' .option')
+      .forEach(x=>x.classList.toggle('selected',x===b));
+
     callback(b.dataset.value);
   });
 }
+
 selectGroup('gender',v=>gender=v);
 selectGroup('budget',v=>budget=v);
 
+// แสดงขั้นตอน
 function showStep(n){
-  [1,2,3].forEach(i=>document.getElementById('step'+i).classList.toggle('hidden',i!==n));
+  [1,2,3].forEach(i=>{
+    document.getElementById('step'+i)
+      .classList.toggle('hidden',i!==n);
+  });
+
   document.getElementById('result').classList.add('hidden');
-  document.querySelectorAll('.progress .bar').forEach((b,i)=>b.classList.toggle('on',i<n));
+
+  document.querySelectorAll('.progress .bar')
+    .forEach((b,i)=>b.classList.toggle('on',i<n));
 }
 
+// ขั้นตอนที่ 1
 document.getElementById('to2').onclick=()=>{
-  if(!gender){alert('เลือกเพศของผู้รับก่อนนะ ♡');return;}
-  if(!document.getElementById('age').value){alert('กรอกอายุของผู้รับก่อนนะ ♡');return;}
+  const age=document.getElementById('age').value;
+
+  if(!gender){
+    alert('เลือกเพศของผู้รับก่อนนะ ♡');
+    return;
+  }
+
+  if(!age||Number(age)<1||Number(age)>120){
+    alert('กรอกอายุของผู้รับให้ถูกต้องก่อนนะ ♡');
+    return;
+  }
+
   showStep(2);
 };
+
+// ขั้นตอนที่ 2
 document.getElementById('to3').onclick=()=>{
-  if(!document.getElementById('occasion').value.trim()||!document.getElementById('likes').value.trim()){
-    alert('กรอกโอกาสและความชอบของผู้รับก่อนนะ ♡');return;
+  if(
+    !document.getElementById('occasion').value.trim()||
+    !document.getElementById('likes').value.trim()
+  ){
+    alert('กรอกโอกาสและความชอบของผู้รับก่อนนะ ♡');
+    return;
   }
+
   showStep(3);
 };
-document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>showStep(+b.dataset.back));
 
-function renderResults(){
+document.querySelectorAll('[data-back]').forEach(b=>{
+  b.onclick=()=>showStep(Number(b.dataset.back));
+});
+
+// แสดงผลลัพธ์จาก AI
+async function renderResults(){
+
   const age=document.getElementById('age').value;
   const occasion=document.getElementById('occasion').value.trim();
   const likes=document.getElementById('likes').value.trim();
   const avoid=document.getElementById('avoid').value.trim();
-  const cap=budget==='unlimited'?Infinity:Number(budget);
 
-  document.getElementById('summary').innerHTML=
-    `<b>เพศ:</b> ${escapeHtml(gender)}<br><b>อายุ:</b> ${escapeHtml(age)} ปี<br><b>โอกาส:</b> ${escapeHtml(occasion)}<br><b>ความชอบ:</b> ${escapeHtml(likes)}<br><b>ข้อควรเลี่ยง:</b> ${escapeHtml(avoid||'ไม่ได้ระบุ')}<br><b>งบ:</b> ${budget==='unlimited'?'ไม่จำกัด':Number(budget).toLocaleString()+' บาท'}`;
+  const recipientDescription=`
+เพศ: ${gender}
+อายุ: ${age} ปี
+โอกาส: ${occasion}
+ความชอบ: ${likes}
+สิ่งที่ควรเลี่ยง: ${avoid||'ไม่ได้ระบุ'}
+`;
 
-  const terms=(likes+' '+occasion+' '+gender+' '+age).toLowerCase().split(/[\s,，、/]+/).filter(x=>x.length>1);
-  const avoided=avoid.toLowerCase().split(/[\s,，、/]+/).filter(x=>x.length>1);
-  const list=products
-    .filter(p=>Number(p.price)<=cap&&!avoided.some(w=>(p.name+' '+p.tags+' '+p.desc).toLowerCase().includes(w)))
-    .map(p=>{
-      const hay=(p.name+' '+p.tags+' '+p.desc+' '+p.cat).toLowerCase();
-      const score=terms.reduce((n,w)=>n+(hay.includes(w)?2:0),0);
-      return {...p,score};
-    })
-    .sort((a,b)=>b.score-a.score)
-    .slice(0,12);
+  const budgetValue=budget==='unlimited'
+    ? 'ไม่จำกัดงบ'
+    : Number(budget);
 
   const box=document.getElementById('resultCards');
-  box.innerHTML='';
-  if(!list.length){
-    box.innerHTML='<div class="empty">ยังไม่มีสินค้าในงบนี้ ลองเพิ่มสินค้าใน Supabase หรือค้นหาจากเว็บภายนอก</div>';
-  }
+  const summary=document.getElementById('summary');
 
-  list.forEach(p=>{
-    const d=document.createElement('article');d.className='gift';
-    const pic=document.createElement('div');pic.className='pic';
-    if(p.image){
-      const im=document.createElement('img');im.src=p.image;im.alt=p.name;
-      im.onerror=()=>{pic.textContent='🎁';};pic.append(im);
-    }else pic.textContent='🎁';
-    const h=document.createElement('h3');h.textContent=p.name;
-    const desc=document.createElement('p');desc.textContent=p.desc||p.cat;
-    const price=document.createElement('div');price.className='price';price.textContent=Number(p.price).toLocaleString()+' บาท';
-    const match=document.createElement('div');match.className='match';
-    match.textContent=p.score>0?'จับคู่กับความสนใจได้บางส่วน':'ไอเดียตามงบประมาณ';
-    const tags=document.createElement('div');
-    (p.tags||'').split(',').filter(Boolean).slice(0,4).forEach(t=>{
-      const s=document.createElement('span');s.className='tag';s.textContent=t.trim();tags.append(s);
-    });
-    const links=document.createElement('div');links.className='buy';
-    if(p.url){
-      const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener';a.textContent='ดูสินค้า ↗';links.append(a);
-    }
-    const search=document.createElement('a');
-    search.href='https://www.google.com/search?tbm=shop&q='+encodeURIComponent(p.name);
-    search.target='_blank';search.rel='noopener';search.textContent='ค้นหาร้านค้า ↗';links.append(search);
-    d.append(pic,h,desc,price,match,tags,links);box.append(d);
-  });
+  box.innerHTML='<div class="empty">AI กำลังวิเคราะห์ของขวัญให้ รอสักครู่นะ ♡</div>';
+  summary.textContent='กำลังวิเคราะห์ความชอบของผู้รับ...';
 
   document.getElementById('result').classList.remove('hidden');
-  [1,2,3].forEach(i=>document.getElementById('step'+i).classList.add('hidden'));
-  document.querySelectorAll('.progress .bar').forEach(x=>x.classList.add('on'));
+
+  [1,2,3].forEach(i=>{
+    document.getElementById('step'+i).classList.add('hidden');
+  });
+
+  document.querySelectorAll('.progress .bar')
+    .forEach(x=>x.classList.add('on'));
+
+  try{
+
+    const {data,error}=await supabaseClient.functions.invoke(
+      'gift-recommend',
+      {
+        body:{
+          recipientDescription,
+          budget:budgetValue
+        }
+      }
+    );
+
+    if(error){
+      let message=error.message||'เรียก AI ไม่สำเร็จ';
+
+      if(error.context){
+        try{
+          const detail=await error.context.json();
+          if(detail.error) message=detail.error;
+        }catch(e){}
+      }
+
+      throw new Error(message);
+    }
+
+    if(data?.error){
+      throw new Error(data.error);
+    }
+
+    summary.textContent=data.summary||'AI วิเคราะห์ข้อมูลเรียบร้อยแล้ว';
+
+    const recommendations=data.recommendations||[];
+
+    const cap=budget==='unlimited'
+      ? Infinity
+      : Number(budget);
+
+    const list=recommendations.filter(p=>
+      Number(p.price)<=cap
+    );
+
+    box.innerHTML='';
+
+    if(!list.length){
+      box.innerHTML=
+        '<div class="empty">ยังไม่พบสินค้าที่เหมาะสมในงบนี้ ลองเพิ่มสินค้าในระบบนะ ♡</div>';
+    }
+
+    list.forEach(p=>{
+
+      const d=document.createElement('article');
+      d.className='gift';
+
+      const pic=document.createElement('div');
+      pic.className='pic';
+
+      if(p.image_url){
+        const im=document.createElement('img');
+        im.src=p.image_url;
+        im.alt=p.name||'สินค้า';
+        im.onerror=()=>{
+          pic.textContent='🎁';
+        };
+        pic.append(im);
+      }else{
+        pic.textContent='🎁';
+      }
+
+      const h=document.createElement('h3');
+      h.textContent=p.name||'สินค้า';
+
+      const desc=document.createElement('p');
+      desc.textContent=p.description||p.category||'';
+
+      const price=document.createElement('div');
+      price.className='price';
+      price.textContent=Number(p.price).toLocaleString()+' บาท';
+
+      const match=document.createElement('div');
+      match.className='match';
+      match.textContent='เหตุผลที่ AI แนะนำ';
+
+      const reason=document.createElement('p');
+      reason.textContent=p.reason||'เหมาะกับความชอบของผู้รับ';
+
+      const tags=document.createElement('div');
+
+      if(p.tags){
+        String(p.tags).split(',').filter(Boolean).slice(0,4)
+          .forEach(t=>{
+            const s=document.createElement('span');
+            s.className='tag';
+            s.textContent=t.trim();
+            tags.append(s);
+          });
+      }
+
+      const links=document.createElement('div');
+      links.className='buy';
+
+      if(p.product_url){
+        const a=document.createElement('a');
+        a.href=p.product_url;
+        a.target='_blank';
+        a.rel='noopener noreferrer';
+        a.textContent='ดูสินค้า ↗';
+        links.append(a);
+      }
+
+      const search=document.createElement('a');
+      search.href='https://www.google.com/search?tbm=shop&q='+
+        encodeURIComponent(p.name||'ของขวัญ');
+      search.target='_blank';
+      search.rel='noopener noreferrer';
+      search.textContent='ค้นหาร้านค้า ↗';
+      links.append(search);
+
+      d.append(pic,h,desc,price,match,reason,tags,links);
+      box.append(d);
+    });
+
+  }catch(error){
+
+    console.error('AI recommendation error:',error);
+
+    summary.textContent='ขออภัย เกิดข้อผิดพลาดในการแนะนำของขวัญ';
+
+    box.innerHTML=
+      '<div class="empty">'+
+      escapeHtml(error.message||'กรุณาลองใหม่อีกครั้ง')+
+      '</div>';
+  }
 }
 
-document.getElementById('find').onclick=()=>{
-  if(!budget){alert('เลือกงบประมาณก่อนนะ ♡');return;}
-  renderResults();
+// ปุ่มค้นหาของขวัญ
+document.getElementById('find').onclick=async()=>{
+  if(!budget){
+    alert('เลือกงบประมาณก่อนนะ ♡');
+    return;
+  }
+
+  const button=document.getElementById('find');
+  button.disabled=true;
+  button.textContent='กำลังค้นหา...';
+
+  await renderResults();
+
+  button.disabled=false;
+  button.textContent='ค้นหาของขวัญ ✨';
 };
-document.getElementById('edit').onclick=()=>showStep(3);
+
+// แก้ไขข้อมูล
+document.getElementById('edit').onclick=()=>{
+  showStep(3);
+};
+
+// เริ่มใหม่
 document.getElementById('reset').onclick=()=>{
-  gender='';budget='';
-  document.querySelectorAll('input,textarea').forEach(x=>x.value='');
-  document.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));
+  gender='';
+  budget='';
+
+  document.querySelectorAll('input,textarea')
+    .forEach(x=>x.value='');
+
+  document.querySelectorAll('.option')
+    .forEach(x=>x.classList.remove('selected'));
+
   showStep(1);
 };
 
+// เปลี่ยนหน้า
 function showTab(tab){
-  document.getElementById('finder').classList.toggle('hidden',tab!=='find');
-  document.getElementById('admin').classList.toggle('hidden',tab!=='admin');
-  document.getElementById('navFind').classList.toggle('active',tab==='find');
-  document.getElementById('navAdmin').classList.toggle('active',tab==='admin');
-}
-document.getElementById('navFind').onclick=()=>showTab('find');
-document.getElementById('navAdmin').onclick=()=>{showTab('admin');renderProducts();};
+  document.getElementById('finder')
+    .classList.toggle('hidden',tab!=='find');
 
+  document.getElementById('admin')
+    .classList.toggle('hidden',tab!=='admin');
+
+  document.getElementById('navFind')
+    .classList.toggle('active',tab==='find');
+
+  document.getElementById('navAdmin')
+    .classList.toggle('active',tab==='admin');
+}
+
+document.getElementById('navFind').onclick=()=>{
+  showTab('find');
+};
+
+document.getElementById('navAdmin').onclick=()=>{
+  showTab('admin');
+  renderProducts();
+};
+
+// แสดงรายการสินค้า
 function renderProducts(){
+
   const count=document.getElementById('count');
   const box=document.getElementById('productList');
+
   if(!count||!box)return;
+
   count.textContent=products.length;
   box.innerHTML='';
+
   if(!products.length){
-    box.innerHTML='<div class="empty">ยังไม่มีสินค้าในฐานข้อมูล หรือยังโหลดข้อมูลไม่สำเร็จ</div>';
+    box.innerHTML=
+      '<div class="empty">ยังไม่มีสินค้าในฐานข้อมูล หรือยังโหลดข้อมูลไม่สำเร็จ</div>';
     return;
   }
+
   products.forEach(p=>{
-    const d=document.createElement('div');d.className='admincard';
+
+    const d=document.createElement('div');
+    d.className='admincard';
+
     const info=document.createElement('div');
-    const strong=document.createElement('strong');strong.textContent=p.name;
-    const small=document.createElement('small');small.textContent=Number(p.price).toLocaleString()+' บาท · '+p.cat;
-    info.append(strong,small);d.append(info);box.append(d);
+
+    const strong=document.createElement('strong');
+    strong.textContent=p.name;
+
+    const small=document.createElement('small');
+    small.textContent=
+      Number(p.price).toLocaleString()+' บาท · '+p.cat;
+
+    info.append(strong,small);
+    d.append(info);
+    box.append(d);
   });
 }
 
+// ค้นหาสินค้าภายนอก
 document.getElementById('externalSearch').onclick=()=>{
   const q=document.getElementById('externalQuery').value.trim();
-  if(!q){alert('พิมพ์คำค้นก่อนนะ');return;}
-  window.open('https://www.google.com/search?tbm=shop&q='+encodeURIComponent(q),'_blank','noopener');
+
+  if(!q){
+    alert('พิมพ์คำค้นก่อนนะ');
+    return;
+  }
+
+  window.open(
+    'https://www.google.com/search?tbm=shop&q='+
+    encodeURIComponent(q),
+    '_blank',
+    'noopener'
+  );
 };
 
+// เริ่มโหลดสินค้า
 loadProducts();
+
 </script>
 </body>
 </html>
